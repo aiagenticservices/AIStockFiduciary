@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="stockApp">
+<head>
+  <meta charset="UTF-8" />
+  <title>Top Stock Winners & Losers</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- AngularJS 1.x CDN -->
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+  <script src="app.js"></script>
+</head>
+<body ng-controller="StockController as vm">
+  <header class="header">
+    <h1>Today's Top 10 Winners & Losers</h1>
+    <p class="subtitle">
+      Phase 1: Static AngularJS UI (no DB) – plug in live API later.
+    </p>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h2>Top 10 Winners (by % change)</h2>
+      <div class="loading" ng-if="vm.loading">Loading market data...</div>
+      <div class="error" ng-if="vm.error">{{ vm.error }}</div>
+
+      <table ng-if="!vm.loading && !vm.error">
+        <thead>
+          <tr>
+            <th>Ticker</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>% Change</th>
+            <th>Volume</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="stock in vm.topWinners">
+            <td>{{ stock.symbol }}</td>
+            <td>{{ stock.name }}</td>
+            <td>{{ stock.price | currency }}</td>
+            <td class="positive">{{ stock.percentChange | number:2 }}%</td>
+            <td>{{ stock.volume | number }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>Top 10 Losers (by % change)</h2>
+      <div class="loading" ng-if="vm.loading">Loading market data...</div>
+      <div class="error" ng-if="vm.error">{{ vm.error }}</div>
+
+      <table ng-if="!vm.loading && !vm.error">
+        <thead>
+          <tr>
+            <th>Ticker</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>% Change</th>
+            <th>Volume</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="stock in vm.topLosers">
+            <td>{{ stock.symbol }}</td>
+            <td>{{ stock.name }}</td>
+            <td>{{ stock.price | currency }}</td>
+            <td class="negative">{{ stock.percentChange | number:2 }}%</td>
+            <td>{{ stock.volume | number }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel highlight">
+      <h2>Top 3 Stocks for Next Week (Heuristic)</h2>
+      <p class="disclaimer">
+        This is a simple, data-based heuristic demo – not financial advice or a real prediction engine.
+      </p>
+
+      <div class="loading" ng-if="vm.loading">Analyzing...</div>
+      <div class="error" ng-if="vm.error">{{ vm.error }}</div>
+
+      <table ng-if="!vm.loading && !vm.error">
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Ticker</th>
+            <th>Name</th>
+            <th>Score</th>
+            <th>Reasoning (simplified)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="stock in vm.topNextWeek track by $index">
+            <td>{{$index + 1}}</td>
+            <td>{{ stock.symbol }}</td>
+            <td>{{ stock.name }}</td>
+            <td>{{ stock.score | number:2 }}</td>
+            <td>{{ stock.reason }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Phase 1: Static AngularJS UI. For live data, plug in a real market API in <code>StockService</code>.</p>
+  </footer>
+</body>
+</html>
