@@ -1,0 +1,2 @@
+# AIStockFiduciary
+Manage Stock finances
